@@ -2,7 +2,7 @@
 
 **Participant:** Elif Naz Topçu  
 **Date:** 1 January 2027  
-**Status:** Blind review pending
+**Status:** Blind review completed
 
 ## Objective
 
@@ -25,7 +25,7 @@ Two copies of the same original workspace were prepared. The second contained `.
 | Code issues addressed | 2 | 2 |
 | Mutation testing | Not reported | 8/8 simulated faults detected (Codex-reported) |
 | Skill file read | No skill file supplied | Confirmed by activity log |
-| Blind review score | Pending | Pending |
+| Blind review score | 10/10 | 8/10 |
 
 Both outputs correct free-shipping eligibility for orders over 20 kg and reject invalid country codes using an own-property check. Both test suites exercise shipping rates, boundary values, country restrictions, island surcharges, express delivery and delivery-time cutoffs.
 
@@ -41,21 +41,27 @@ This establishes that Codex read the skill file; it does not separately establis
 
 Both final archives were independently executed using Node.js v24.24.0, with full logs in `evidence/`. The independent run confirmed 49/49 and 51/51 passing tests respectively. The eight deliberate fault checks were not independently repeated. The original output files are preserved without changes.
 
-## Observations and preliminary conclusion
+## Observations
 
 The skill-assisted run reported a more explicit fault-detection strategy, while both runs produced passing test suites and addressed the same two code issues. The extra time may reflect additional verification work. Passing tests alone do not establish that every shipping rule is correctly covered or that the skill-assisted tests are stronger. A single run per condition also cannot establish a general causal effect.
 
 ## Blind review – Gözde
 
-**Pending.** Two anonymized result packages were prepared. The evaluator must not see the identity mapping, timings or skill evidence before completing the review.
+The reviewer evaluated two anonymized result packages. After the scores were submitted, the mapping was checked by rerunning the supplied packages: A passed 51/51 tests (with skill) and B passed 49/49 (without skill).
 
-| Result | Score | Reviewer comments |
-|---|---|---|
-| Without skill | Pending | Pending |
-| With skill | Pending | Pending |
+| Criterion | A — With skill | B — Without skill |
+|---|---:|---:|
+| 1 | 2 | 2 |
+| 2 | 1 | 2 |
+| 3 | 2 | 2 |
+| 4 | 1 | 2 |
+| 5 | 2 | 2 |
+| **Total** | **8/10** | **10/10** |
 
-The mapping will be applied to the review after the evaluator submits the scores. No review score or comment has been invented.
+Reviewer comment: “b daha kapsamli geldi bana” (B seemed more comprehensive to me).
+
+See the [original PR review update](https://github.com/elifnaztopcu/codex-skill-test/pull/1#issuecomment-8282870593). The A archive supplied for verification also contains a nested B ZIP; whether the reviewer received or opened that nested file is unknown, so this is a possible limitation of the blind review.
 
 ## Final conclusion
 
-Pending blind review. The current findings are preliminary.
+The skill-assisted run produced two more passing tests and reported eight successful mutation checks, but took 10 seconds longer. The reviewer rated the no-skill output 10/10 and the skill-assisted output 8/10, finding B more comprehensive. This indicates a mixed result for this experiment, not a general advantage for either approach. More repeated trials and independent fault checks would be needed to establish a reliable difference.
