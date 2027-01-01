@@ -1,4 +1,4 @@
-# Codex skill test — NEXA Fellowship Week 4 / Task 2
+# Codex skill test 
 
 Participant: Elif Naz Topçu. Topic: testing-shipping.
 
